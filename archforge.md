@@ -45,6 +45,7 @@ ArchForge는 아키텍처를 직접 설계하고, 소프트웨어에서 발생�
 | [ADR-009](docs/adr/ADR-009-vm-topology.md) | VM 구성: 실험 VM과 서비스 VM 분리(UTM Shared), 단계적 도입 | Accepted |
 | [ADR-010](docs/adr/ADR-010-vm2-zones.md) | VM 2 Zone 경계: Management/DMZ/Application/Data, Docker 네트워크 2개 | Accepted |
 | [ADR-011](docs/adr/ADR-011-week1-scope.md) | 1주차 구현 범위, Observability는 로그 형식 정리까지 | Accepted |
+| [ADR-012](docs/adr/ADR-012-vm2-os-resources.md) | VM 2 OS(Ubuntu Server LTS)와 자원(vCPU 2, 4GB, 20GB) | Accepted |
 
 서비스의 목적, 해결하려는 문제, 성공 기준은 [서비스 개요](docs/service-overview.md)에, 실험 인프라의 방향과 원칙은 [인프라 설계 방향](docs/infra-direction.md)에 정리한다.
 
@@ -354,7 +355,7 @@ ADR에는 다음 내용을 기록한다.
 
 ## 14. 프로젝트 시작점
 
-현재 확정된 것은 프로젝트의 목적, 진행 원칙, 인프라의 기본 배치 방식, 과제 조건(3.1) 및 ADR-001~011이다.
+현재 확정된 것은 프로젝트의 목적, 진행 원칙, 인프라의 기본 배치 방식, 과제 조건(3.1) 및 ADR-001~012다.
 
 다음 단계는 사용자와 함께 VM 2의 OS와 자원 할당을 정하는 것이다.
 

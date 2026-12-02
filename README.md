@@ -60,6 +60,7 @@ flowchart LR
 | [ADR-009](docs/adr/ADR-009-vm-topology.md) | VM 구성: 실험 VM과 서비스 VM 분리(UTM Shared), 단계적 도입 | Accepted |
 | [ADR-010](docs/adr/ADR-010-vm2-zones.md) | VM 2 Zone 경계: Management/DMZ/Application/Data, Docker 네트워크 2개 | Accepted |
 | [ADR-011](docs/adr/ADR-011-week1-scope.md) | 1주차 구현 범위, Observability는 로그 형식 정리까지 | Accepted |
+| [ADR-012](docs/adr/ADR-012-vm2-os-resources.md) | VM 2 OS(Ubuntu Server LTS)와 자원(vCPU 2, 4GB, 20GB) | Accepted |
 
 그 밖의 Observability 구성 등은 아직 정하지 않았으며 공동 설계를 통해 결정합니다.
 
