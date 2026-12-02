@@ -1,0 +1,16 @@
+# 빌드 결과물 (ADR-013: Host에서 빌드, 저장소에는 소스만)
+apps/was/build/
+apps/was/.gradle/
+apps/web/dist/
+apps/web/node_modules/
+
+# 비밀값 (ADR-013: 값은 VM 2에만, 저장소에는 이름 목록 deploy/secrets.names만)
+.env
+.env.*
+*.secret
+
+# OS, IDE
+.DS_Store
+.idea/
+.vscode/
+*.iml
