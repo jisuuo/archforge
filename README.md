@@ -50,14 +50,18 @@ flowchart LR
 | ID      | 의사결정                               | 상태       |
 | ------- | ---------------------------------- | -------- |
 | ADR-001 | 로컬 Linux VM + Docker 환경            | Accepted |
-| ADR-002 | 단일 Linux VM + 컨테이너 분리              | Accepted |
+| ADR-002 | 단일 Linux VM + 컨테이너 분리              | Superseded by ADR-009 |
 | [ADR-003](docs/adr/ADR-003-service-direction.md) | 서비스 방향: 내 프로젝트를 관리하는 개발 관리 도구 | Accepted |
 | [ADR-004](docs/adr/ADR-004-project-as-management-unit.md) | 관리 단위는 프로젝트, 1주차 프로젝트 카탈로그 항목 | Accepted |
 | [ADR-005](docs/adr/ADR-005-document-link-partial-success.md) | 문서 링크 저장 규칙: 일부 성공 허용 | Accepted |
 | [ADR-006](docs/adr/ADR-006-tier-responsibilities.md) | Tier별 책임: Web은 정적 리소스와 reverse proxy | Accepted |
 | [ADR-007](docs/adr/ADR-007-integrity-split-was-db.md) | 정합성 규칙 분담: WAS는 검증, DB는 최종 보장 | Accepted |
+| [ADR-008](docs/adr/ADR-008-tech-stack.md) | 1주차 기술 스택: Spring Boot, PostgreSQL, Flyway, JPA, React+TS, Nginx | Accepted |
+| [ADR-009](docs/adr/ADR-009-vm-topology.md) | VM 구성: 실험 VM과 서비스 VM 분리(UTM Shared), 단계적 도입 | Accepted |
+| [ADR-010](docs/adr/ADR-010-vm2-zones.md) | VM 2 Zone 경계: Management/DMZ/Application/Data, Docker 네트워크 2개 | Accepted |
+| [ADR-011](docs/adr/ADR-011-week1-scope.md) | 1주차 구현 범위, Observability는 로그 형식 정리까지 | Accepted |
 
-그 밖의 기술 스택, 네트워크 구조, 모니터링 구성 등은 아직 정하지 않았으며 공동 설계를 통해 결정합니다.
+그 밖의 Observability 구성 등은 아직 정하지 않았으며 공동 설계를 통해 결정합니다.
 
 ## 서비스
 
@@ -65,8 +69,9 @@ flowchart LR
 
 ## 현재 단계
 
-**기술 스택 및 네트워크 구조 정의**
+**VM 2 OS 및 자원 할당 결정**
 
 ## 문서
 
+- [인프라 설계 방향](docs/infra-direction.md): 실험 인프라의 방향, 설계·실험 진행 원칙
 - [archforge.md](archforge.md): 프로젝트 목적, 공동 설계 원칙, 장애 분석 원칙, ADR 관리 원칙 등 전체 진행 규칙

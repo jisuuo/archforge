@@ -35,14 +35,18 @@ ArchForge는 아키텍처를 직접 설계하고, 소프트웨어에서 발생�
 | ID      | 의사결정                               | 상태       |
 | ------- | ---------------------------------- | -------- |
 | ADR-001 | 로컬 Linux VM + Docker 환경            | Accepted |
-| ADR-002 | 단일 Linux VM + 컨테이너 분리              | Accepted |
+| ADR-002 | 단일 Linux VM + 컨테이너 분리              | Superseded by ADR-009 |
 | [ADR-003](docs/adr/ADR-003-service-direction.md) | 서비스 방향: 내 프로젝트를 관리하는 개발 관리 도구 | Accepted |
 | [ADR-004](docs/adr/ADR-004-project-as-management-unit.md) | 관리 단위는 프로젝트, 1주차 프로젝트 카탈로그 항목 | Accepted |
 | [ADR-005](docs/adr/ADR-005-document-link-partial-success.md) | 문서 링크 저장 규칙: 일부 성공 허용 | Accepted |
 | [ADR-006](docs/adr/ADR-006-tier-responsibilities.md) | Tier별 책임: Web은 정적 리소스와 reverse proxy | Accepted |
 | [ADR-007](docs/adr/ADR-007-integrity-split-was-db.md) | 정합성 규칙 분담: WAS는 검증, DB는 최종 보장 | Accepted |
+| [ADR-008](docs/adr/ADR-008-tech-stack.md) | 1주차 기술 스택: Spring Boot, PostgreSQL, Flyway, JPA, React+TS, Nginx | Accepted |
+| [ADR-009](docs/adr/ADR-009-vm-topology.md) | VM 구성: 실험 VM과 서비스 VM 분리(UTM Shared), 단계적 도입 | Accepted |
+| [ADR-010](docs/adr/ADR-010-vm2-zones.md) | VM 2 Zone 경계: Management/DMZ/Application/Data, Docker 네트워크 2개 | Accepted |
+| [ADR-011](docs/adr/ADR-011-week1-scope.md) | 1주차 구현 범위, Observability는 로그 형식 정리까지 | Accepted |
 
-서비스의 목적, 해결하려는 문제, 성공 기준은 [서비스 개요](docs/service-overview.md)에 정리한다.
+서비스의 목적, 해결하려는 문제, 성공 기준은 [서비스 개요](docs/service-overview.md)에, 실험 인프라의 방향과 원칙은 [인프라 설계 방향](docs/infra-direction.md)에 정리한다.
 
 ### 3.1 과제 조건 (외부 제약)
 
@@ -58,9 +62,9 @@ AI Product Builder 과정 1주차 과제에서 주어진 조건이다. 공동 �
 
 위 사항을 제외한 상세 설계는 확정하지 않는다.
 
-기술 스택, 네트워크 구조, 접근 제어 정책, 모니터링 구성, 코드 구조 및 프로젝트 구조는 이후 공동 설계를 통해 결정한다.
+Observability 구성, 코드 구조 및 프로젝트 구조는 이후 공동 설계를 통해 결정한다.
 
-단일 VM 환경에서는 모든 컨테이너가 동일한 OS Kernel을 공유한다는 제약을 인지한다.
+서비스 VM 안의 모든 컨테이너는 동일한 OS Kernel을 공유하고, 두 VM은 같은 Host의 자원을 공유한다는 제약을 인지한다.
 
 ## 4. 공동 설계 원칙
 
@@ -350,9 +354,9 @@ ADR에는 다음 내용을 기록한다.
 
 ## 14. 프로젝트 시작점
 
-현재 확정된 것은 프로젝트의 목적, 진행 원칙, 인프라의 기본 배치 방식, 과제 조건(3.1) 및 ADR-001~007이다.
+현재 확정된 것은 프로젝트의 목적, 진행 원칙, 인프라의 기본 배치 방식, 과제 조건(3.1) 및 ADR-001~011이다.
 
-다음 단계는 사용자와 함께 1주차 구현에 필요한 나머지 설계(기술 스택, 네트워크 구조)를 정하는 것이다.
+다음 단계는 사용자와 함께 VM 2의 OS와 자원 할당을 정하는 것이다.
 
 아직 결정되지 않은 기술, 상세 설계 및 구현 방식은 사전에 확정하지 않는다.
 
