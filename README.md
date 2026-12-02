@@ -62,12 +62,13 @@ flowchart LR
 | [ADR-011](docs/adr/ADR-011-week1-scope.md) | 1주차 구현 범위, Observability는 로그 형식 정리까지 | Accepted |
 | [ADR-012](docs/adr/ADR-012-vm2-os-resources.md) | VM 2 OS(Ubuntu Server LTS)와 자원(vCPU 2, 4GB, 20GB) | Accepted |
 | [ADR-013](docs/adr/ADR-013-phase1-build-deploy-boundary.md) | Phase 1 빌드·배포 경계: Host 빌드, 배포 묶음 전달, 비밀값은 VM 2에만 | Accepted |
+| [ADR-014](docs/adr/ADR-014-service-name.md) | 서비스 이름 Dugout, 저장소·폴더 이름 dugout | Accepted |
 
 그 밖의 Observability 구성 등은 아직 정하지 않았으며 공동 설계를 통해 결정합니다.
 
 ## 서비스
 
-내가 개발하거나 인계받은 프로젝트들을 관리하는 개발 관리 도구입니다. 1주차에는 프로젝트 카탈로그(등록, 목록 조회, 상세 조회)를 Web / WAS / DB 3-Tier로 구성합니다. 목적은 [서비스 개요](docs/service-overview.md), 결정 사항은 위 ADR을 참고하세요.
+**Dugout**은 내가 개발하거나 인계받은 프로젝트들을 관리하는 개발 관리 도구입니다. ArchForge는 Dugout을 대상으로 아키텍처를 설계하고 장애를 실험하는 학습 프로젝트입니다. 1주차에는 프로젝트 카탈로그(등록, 목록 조회, 상세 조회)를 Web / WAS / DB 3-Tier로 구성합니다. 목적은 [서비스 개요](docs/service-overview.md), 결정 사항은 위 ADR을 참고하세요.
 
 ## 현재 단계
 

@@ -47,6 +47,7 @@ ArchForge는 아키텍처를 직접 설계하고, 소프트웨어에서 발생�
 | [ADR-011](docs/adr/ADR-011-week1-scope.md) | 1주차 구현 범위, Observability는 로그 형식 정리까지 | Accepted |
 | [ADR-012](docs/adr/ADR-012-vm2-os-resources.md) | VM 2 OS(Ubuntu Server LTS)와 자원(vCPU 2, 4GB, 20GB) | Accepted |
 | [ADR-013](docs/adr/ADR-013-phase1-build-deploy-boundary.md) | Phase 1 빌드·배포 경계: Host 빌드, 배포 묶음 전달, 비밀값은 VM 2에만 | Accepted |
+| [ADR-014](docs/adr/ADR-014-service-name.md) | 서비스 이름 Dugout, 저장소·폴더 이름 dugout | Accepted |
 
 서비스의 목적, 해결하려는 문제, 성공 기준은 [서비스 개요](docs/service-overview.md)에, 실험 인프라의 방향과 원칙은 [인프라 설계 방향](docs/infra-direction.md)에, 빌드·배포의 발전 방향은 [빌드·배포 발전 방향](docs/build-deploy-direction.md)에, 확정되지 않은 미래 후보는 [발전 후보](docs/evolution-candidates.md)에 정리한다.
 
@@ -58,7 +59,7 @@ AI Product Builder 과정 1주차 과제에서 주어진 조건이다. 공동 �
 | -------- | ----------------------------------- |
 | Tier 구성  | Web / WAS / DB                      |
 | WAS 프레임워크 | Spring Boot                         |
-| 제출       | GitHub 링크 (ArchForge 저장소)           |
+| 제출       | GitHub 링크 (Dugout 저장소, `jisuuo/dugout`) |
 | 기한       | 2026-12-05(토)                       |
 | 내용       | 3-Tier로 구성한 간단한 서비스, 소스 및 인프라 구축 방식 |
 
@@ -356,7 +357,7 @@ ADR에는 다음 내용을 기록한다.
 
 ## 14. 프로젝트 시작점
 
-현재 확정된 것은 프로젝트의 목적, 진행 원칙, 인프라의 기본 배치 방식, 과제 조건(3.1) 및 ADR-001~013이다.
+현재 확정된 것은 프로젝트의 목적, 진행 원칙, 인프라의 기본 배치 방식, 과제 조건(3.1) 및 ADR-001~014다.
 
 다음 단계는 사용자와 함께 VM 2의 OS와 자원 할당을 정하는 것이다.
 
