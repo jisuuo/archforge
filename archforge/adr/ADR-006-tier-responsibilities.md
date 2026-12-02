@@ -52,4 +52,4 @@ ADR-002에 따라 단일 VM에서 컨테이너로 분리하며, WAS는 1대로 �
 
 ## 관련
 
-- [ADR-002](../../archforge.md), [ADR-007](ADR-007-integrity-split-was-db.md)
+- [ADR-002](../archforge.md), [ADR-007](ADR-007-integrity-split-was-db.md)

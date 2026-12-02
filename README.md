@@ -16,7 +16,7 @@
 - **장기 비전**: 개인과 팀이 모두 쓰는 도구, 오픈소스 공개와 상용화 지향
 - **1주차 범위**: 프로젝트 카탈로그(등록, 목록 조회, 상세 조회)를 Web / WAS / DB 3-Tier로 구성
 
-자세한 내용은 [서비스 개요](docs/service-overview.md)를 참고하세요. 이름의 유래는 [ADR-014](docs/adr/ADR-014-service-name.md)에 있습니다.
+자세한 내용은 [서비스 개요](docs/service-overview.md)를 참고하세요. 이름의 유래는 [ADR-014](archforge/adr/ADR-014-service-name.md)에 있습니다.
 
 ## 2. 아키텍처 학습: ArchForge
 
@@ -71,30 +71,32 @@ flowchart LR
 | ------- | ---------------------------------- | -------- |
 | ADR-001 | 로컬 Linux VM + Docker 환경            | Accepted |
 | ADR-002 | 단일 Linux VM + 컨테이너 분리              | Superseded by ADR-009 |
-| [ADR-003](docs/adr/ADR-003-service-direction.md) | 서비스 방향: 내 프로젝트를 관리하는 개발 관리 도구 | Accepted |
-| [ADR-004](docs/adr/ADR-004-project-as-management-unit.md) | 관리 단위는 프로젝트, 1주차 프로젝트 카탈로그 항목 | Accepted |
-| [ADR-005](docs/adr/ADR-005-document-link-partial-success.md) | 문서 링크 저장 규칙: 일부 성공 허용 | Accepted |
-| [ADR-006](docs/adr/ADR-006-tier-responsibilities.md) | Tier별 책임: Web은 정적 리소스와 reverse proxy | Accepted |
-| [ADR-007](docs/adr/ADR-007-integrity-split-was-db.md) | 정합성 규칙 분담: WAS는 검증, DB는 최종 보장 | Accepted |
-| [ADR-008](docs/adr/ADR-008-tech-stack.md) | 1주차 기술 스택: Spring Boot, PostgreSQL, Flyway, JPA, React+TS, Nginx | Accepted |
-| [ADR-009](docs/adr/ADR-009-vm-topology.md) | VM 구성: 실험 VM과 서비스 VM 분리(UTM Shared), 단계적 도입 | Accepted |
-| [ADR-010](docs/adr/ADR-010-vm2-zones.md) | VM 2 Zone 경계: Management/DMZ/Application/Data, Docker 네트워크 2개 | Accepted |
-| [ADR-011](docs/adr/ADR-011-week1-scope.md) | 1주차 구현 범위, Observability는 로그 형식 정리까지 | Accepted |
-| [ADR-012](docs/adr/ADR-012-vm2-os-resources.md) | VM 2 OS(Ubuntu Server LTS)와 자원(vCPU 2, 4GB, 20GB) | Accepted |
-| [ADR-013](docs/adr/ADR-013-phase1-build-deploy-boundary.md) | Phase 1 빌드·배포 경계: Host 빌드, 배포 묶음 전달, 비밀값은 VM 2에만 | Accepted |
-| [ADR-014](docs/adr/ADR-014-service-name.md) | 서비스 이름 Dugout, 저장소·폴더 이름 dugout | Accepted |
+| [ADR-003](archforge/adr/ADR-003-service-direction.md) | 서비스 방향: 내 프로젝트를 관리하는 개발 관리 도구 | Accepted |
+| [ADR-004](archforge/adr/ADR-004-project-as-management-unit.md) | 관리 단위는 프로젝트, 1주차 프로젝트 카탈로그 항목 | Accepted |
+| [ADR-005](archforge/adr/ADR-005-document-link-partial-success.md) | 문서 링크 저장 규칙: 일부 성공 허용 | Accepted |
+| [ADR-006](archforge/adr/ADR-006-tier-responsibilities.md) | Tier별 책임: Web은 정적 리소스와 reverse proxy | Accepted |
+| [ADR-007](archforge/adr/ADR-007-integrity-split-was-db.md) | 정합성 규칙 분담: WAS는 검증, DB는 최종 보장 | Accepted |
+| [ADR-008](archforge/adr/ADR-008-tech-stack.md) | 1주차 기술 스택: Spring Boot, PostgreSQL, Flyway, JPA, React+TS, Nginx | Accepted |
+| [ADR-009](archforge/adr/ADR-009-vm-topology.md) | VM 구성: 실험 VM과 서비스 VM 분리(UTM Shared), 단계적 도입 | Accepted |
+| [ADR-010](archforge/adr/ADR-010-vm2-zones.md) | VM 2 Zone 경계: Management/DMZ/Application/Data, Docker 네트워크 2개 | Accepted |
+| [ADR-011](archforge/adr/ADR-011-week1-scope.md) | 1주차 구현 범위, Observability는 로그 형식 정리까지 | Accepted |
+| [ADR-012](archforge/adr/ADR-012-vm2-os-resources.md) | VM 2 OS(Ubuntu Server LTS)와 자원(vCPU 2, 4GB, 20GB) | Accepted |
+| [ADR-013](archforge/adr/ADR-013-phase1-build-deploy-boundary.md) | Phase 1 빌드·배포 경계: Host 빌드, 배포 묶음 전달, 비밀값은 VM 2에만 | Accepted |
+| [ADR-014](archforge/adr/ADR-014-service-name.md) | 서비스 이름 Dugout, 저장소·폴더 이름 dugout | Accepted |
+| [ADR-015](archforge/adr/ADR-015-project-structure.md) | 저장소 구조(apps/deploy/scripts/docs/archforge), Java 패키지 기능별 + 내부 계층 | Accepted |
 
-그 밖의 Observability 구성 등은 아직 정하지 않았으며 공동 설계를 통해 결정합니다.
+그 밖의 Flyway 마이그레이션 위치·실행 방식, Observability 구성 등은 아직 정하지 않았으며 공동 설계를 통해 결정합니다.
 
 ## 현재 단계
 
-**프로젝트 구조 설계**
+**Flyway 마이그레이션 위치와 실행 방식 설계**
 
-코드를 작성하기 전에 저장소 안의 프로젝트 구조를 정합니다. 그다음 [ADR-011](docs/adr/ADR-011-week1-scope.md)의 구현 범위 순서대로, VM 2 생성부터 구현합니다.
+프로젝트 구조는 [ADR-015](archforge/adr/ADR-015-project-structure.md)로 정했습니다. 남은 설계 주제인 Flyway 마이그레이션을 정한 뒤 [ADR-011](archforge/adr/ADR-011-week1-scope.md)의 구현 범위 순서대로, VM 2 생성부터 구현합니다.
 
 ## 문서
 
-- [인프라 설계 방향](docs/infra-direction.md): 실험 인프라의 방향, 설계·실험 진행 원칙
-- [빌드·배포 발전 방향](docs/build-deploy-direction.md): Phase 1~4 빌드·배포 발전 방향
-- [발전 후보](docs/evolution-candidates.md): 확정되지 않은 미래 단계 후보
-- [archforge.md](archforge.md): 프로젝트 목적, 공동 설계 원칙, 장애 분석 원칙, ADR 관리 원칙 등 전체 진행 규칙
+- [인프라 설계 방향](archforge/infra-direction.md): 실험 인프라의 방향, 설계·실험 진행 원칙
+- [빌드·배포 발전 방향](archforge/build-deploy-direction.md): Phase 1~4 빌드·배포 발전 방향
+- [발전 후보](archforge/evolution-candidates.md): 확정되지 않은 미래 단계 후보
+- [서비스 개요](docs/service-overview.md): Dugout의 목적, 해결하려는 문제, 성공 기준
+- [archforge.md](archforge/archforge.md): 프로젝트 목적, 공동 설계 원칙, 장애 분석 원칙, ADR 관리 원칙 등 전체 진행 규칙

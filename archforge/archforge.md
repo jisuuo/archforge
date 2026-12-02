@@ -36,20 +36,21 @@ ArchForge는 아키텍처를 직접 설계하고, 소프트웨어에서 발생�
 | ------- | ---------------------------------- | -------- |
 | ADR-001 | 로컬 Linux VM + Docker 환경            | Accepted |
 | ADR-002 | 단일 Linux VM + 컨테이너 분리              | Superseded by ADR-009 |
-| [ADR-003](docs/adr/ADR-003-service-direction.md) | 서비스 방향: 내 프로젝트를 관리하는 개발 관리 도구 | Accepted |
-| [ADR-004](docs/adr/ADR-004-project-as-management-unit.md) | 관리 단위는 프로젝트, 1주차 프로젝트 카탈로그 항목 | Accepted |
-| [ADR-005](docs/adr/ADR-005-document-link-partial-success.md) | 문서 링크 저장 규칙: 일부 성공 허용 | Accepted |
-| [ADR-006](docs/adr/ADR-006-tier-responsibilities.md) | Tier별 책임: Web은 정적 리소스와 reverse proxy | Accepted |
-| [ADR-007](docs/adr/ADR-007-integrity-split-was-db.md) | 정합성 규칙 분담: WAS는 검증, DB는 최종 보장 | Accepted |
-| [ADR-008](docs/adr/ADR-008-tech-stack.md) | 1주차 기술 스택: Spring Boot, PostgreSQL, Flyway, JPA, React+TS, Nginx | Accepted |
-| [ADR-009](docs/adr/ADR-009-vm-topology.md) | VM 구성: 실험 VM과 서비스 VM 분리(UTM Shared), 단계적 도입 | Accepted |
-| [ADR-010](docs/adr/ADR-010-vm2-zones.md) | VM 2 Zone 경계: Management/DMZ/Application/Data, Docker 네트워크 2개 | Accepted |
-| [ADR-011](docs/adr/ADR-011-week1-scope.md) | 1주차 구현 범위, Observability는 로그 형식 정리까지 | Accepted |
-| [ADR-012](docs/adr/ADR-012-vm2-os-resources.md) | VM 2 OS(Ubuntu Server LTS)와 자원(vCPU 2, 4GB, 20GB) | Accepted |
-| [ADR-013](docs/adr/ADR-013-phase1-build-deploy-boundary.md) | Phase 1 빌드·배포 경계: Host 빌드, 배포 묶음 전달, 비밀값은 VM 2에만 | Accepted |
-| [ADR-014](docs/adr/ADR-014-service-name.md) | 서비스 이름 Dugout, 저장소·폴더 이름 dugout | Accepted |
+| [ADR-003](adr/ADR-003-service-direction.md) | 서비스 방향: 내 프로젝트를 관리하는 개발 관리 도구 | Accepted |
+| [ADR-004](adr/ADR-004-project-as-management-unit.md) | 관리 단위는 프로젝트, 1주차 프로젝트 카탈로그 항목 | Accepted |
+| [ADR-005](adr/ADR-005-document-link-partial-success.md) | 문서 링크 저장 규칙: 일부 성공 허용 | Accepted |
+| [ADR-006](adr/ADR-006-tier-responsibilities.md) | Tier별 책임: Web은 정적 리소스와 reverse proxy | Accepted |
+| [ADR-007](adr/ADR-007-integrity-split-was-db.md) | 정합성 규칙 분담: WAS는 검증, DB는 최종 보장 | Accepted |
+| [ADR-008](adr/ADR-008-tech-stack.md) | 1주차 기술 스택: Spring Boot, PostgreSQL, Flyway, JPA, React+TS, Nginx | Accepted |
+| [ADR-009](adr/ADR-009-vm-topology.md) | VM 구성: 실험 VM과 서비스 VM 분리(UTM Shared), 단계적 도입 | Accepted |
+| [ADR-010](adr/ADR-010-vm2-zones.md) | VM 2 Zone 경계: Management/DMZ/Application/Data, Docker 네트워크 2개 | Accepted |
+| [ADR-011](adr/ADR-011-week1-scope.md) | 1주차 구현 범위, Observability는 로그 형식 정리까지 | Accepted |
+| [ADR-012](adr/ADR-012-vm2-os-resources.md) | VM 2 OS(Ubuntu Server LTS)와 자원(vCPU 2, 4GB, 20GB) | Accepted |
+| [ADR-013](adr/ADR-013-phase1-build-deploy-boundary.md) | Phase 1 빌드·배포 경계: Host 빌드, 배포 묶음 전달, 비밀값은 VM 2에만 | Accepted |
+| [ADR-014](adr/ADR-014-service-name.md) | 서비스 이름 Dugout, 저장소·폴더 이름 dugout | Accepted |
+| [ADR-015](adr/ADR-015-project-structure.md) | 저장소 구조(apps/deploy/scripts/docs/archforge), Java 패키지 기능별 + 내부 계층 | Accepted |
 
-서비스의 목적, 해결하려는 문제, 성공 기준은 [서비스 개요](docs/service-overview.md)에, 실험 인프라의 방향과 원칙은 [인프라 설계 방향](docs/infra-direction.md)에, 빌드·배포의 발전 방향은 [빌드·배포 발전 방향](docs/build-deploy-direction.md)에, 확정되지 않은 미래 후보는 [발전 후보](docs/evolution-candidates.md)에 정리한다.
+서비스의 목적, 해결하려는 문제, 성공 기준은 [서비스 개요](../docs/service-overview.md)에, 실험 인프라의 방향과 원칙은 [인프라 설계 방향](infra-direction.md)에, 빌드·배포의 발전 방향은 [빌드·배포 발전 방향](build-deploy-direction.md)에, 확정되지 않은 미래 후보는 [발전 후보](evolution-candidates.md)에 정리한다.
 
 ### 3.1 과제 조건 (외부 제약)
 
@@ -65,7 +66,7 @@ AI Product Builder 과정 1주차 과제에서 주어진 조건이다. 공동 �
 
 위 사항을 제외한 상세 설계는 확정하지 않는다.
 
-Observability 구성, 코드 구조 및 프로젝트 구조는 이후 공동 설계를 통해 결정한다.
+Observability 구성은 이후 공동 설계를 통해 결정한다. 프로젝트 구조와 Java 패키지 구조는 ADR-015로 정했다.
 
 서비스 VM 안의 모든 컨테이너는 동일한 OS Kernel을 공유하고, 두 VM은 같은 Host의 자원을 공유한다는 제약을 인지한다.
 
@@ -357,9 +358,9 @@ ADR에는 다음 내용을 기록한다.
 
 ## 14. 프로젝트 시작점
 
-현재 확정된 것은 프로젝트의 목적, 진행 원칙, 인프라의 기본 배치 방식, 과제 조건(3.1) 및 ADR-001~014다.
+현재 확정된 것은 프로젝트의 목적, 진행 원칙, 인프라의 기본 배치 방식, 과제 조건(3.1) 및 ADR-001~015다.
 
-다음 단계는 사용자와 함께 프로젝트 구조를 정하는 것이다. 그다음 ADR-011의 구현 범위 순서대로, VM 2 생성(UTM, Shared Network, IP 고정)부터 구현한다.
+다음 단계는 사용자와 함께 Flyway 마이그레이션의 위치와 실행 방식을 정하는 것이다. 그다음 ADR-011의 구현 범위 순서대로, VM 2 생성(UTM, Shared Network, IP 고정)부터 구현한다.
 
 아직 결정되지 않은 기술, 상세 설계 및 구현 방식은 사전에 확정하지 않는다.
 

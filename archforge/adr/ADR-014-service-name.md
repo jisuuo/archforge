@@ -37,4 +37,4 @@ ADR-003에서 정한 개발 관리 도구에 이름이 없었다. 저장소 구�
 
 ## 관련
 
-- [ADR-003](ADR-003-service-direction.md), [서비스 개요](../service-overview.md)
+- [ADR-003](ADR-003-service-direction.md), [서비스 개요](../../docs/service-overview.md)
