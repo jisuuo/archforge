@@ -49,8 +49,9 @@ ArchForge는 아키텍처를 직접 설계하고, 소프트웨어에서 발생�
 | [ADR-013](adr/ADR-013-phase1-build-deploy-boundary.md) | Phase 1 빌드·배포 경계: Host 빌드, 배포 묶음 전달, 비밀값은 VM 2에만 | Accepted |
 | [ADR-014](adr/ADR-014-service-name.md) | 서비스 이름 Dugout, 저장소·폴더 이름 dugout | Accepted |
 | [ADR-015](adr/ADR-015-project-structure.md) | 저장소 구조(apps/deploy/scripts/docs/archforge), Java 패키지 기능별 + 내부 계층 | Accepted |
+| [ADR-016](adr/ADR-016-migration-phase1.md) | Migration Phase 1: WAS 시작 시 Flyway 실행, SQL은 jar 안 | Accepted |
 
-서비스의 목적, 해결하려는 문제, 성공 기준은 [서비스 개요](../docs/service-overview.md)에, 실험 인프라의 방향과 원칙은 [인프라 설계 방향](infra-direction.md)에, 빌드·배포의 발전 방향은 [빌드·배포 발전 방향](build-deploy-direction.md)에, 확정되지 않은 미래 후보는 [발전 후보](evolution-candidates.md)에 정리한다.
+서비스의 목적, 해결하려는 문제, 성공 기준은 [서비스 개요](../docs/service-overview.md)에, 실험 인프라의 방향과 원칙은 [인프라 설계 방향](infra-direction.md)에, 빌드·배포의 발전 방향은 [빌드·배포 발전 방향](build-deploy-direction.md)에, DB Schema Migration의 발전 방향은 [Migration 발전 방향](migration-direction.md)에, 확정되지 않은 미래 후보는 [발전 후보](evolution-candidates.md)에 정리한다.
 
 ### 3.1 과제 조건 (외부 제약)
 
@@ -358,9 +359,9 @@ ADR에는 다음 내용을 기록한다.
 
 ## 14. 프로젝트 시작점
 
-현재 확정된 것은 프로젝트의 목적, 진행 원칙, 인프라의 기본 배치 방식, 과제 조건(3.1) 및 ADR-001~015다.
+현재 확정된 것은 프로젝트의 목적, 진행 원칙, 인프라의 기본 배치 방식, 과제 조건(3.1) 및 ADR-001~016이다.
 
-다음 단계는 사용자와 함께 Flyway 마이그레이션의 위치와 실행 방식을 정하는 것이다. 그다음 ADR-011의 구현 범위 순서대로, VM 2 생성(UTM, Shared Network, IP 고정)부터 구현한다.
+다음 단계는 사용자와 함께 DB 계정과 권한을 정하는 것이다. 그다음 ADR-011의 구현 범위 순서대로 구현한다. 남은 설계(배포 묶음의 버전 식별·전달 도구·VM 2 디렉터리와 보관 정책·실행용 이미지 구성, 프로젝트와 링크 저장의 Transaction 경계)는 해당 구현 단계에 이르렀을 때 사용자와 정한다.
 
 아직 결정되지 않은 기술, 상세 설계 및 구현 방식은 사전에 확정하지 않는다.
 

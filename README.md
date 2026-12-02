@@ -84,19 +84,21 @@ flowchart LR
 | [ADR-013](archforge/adr/ADR-013-phase1-build-deploy-boundary.md) | Phase 1 빌드·배포 경계: Host 빌드, 배포 묶음 전달, 비밀값은 VM 2에만 | Accepted |
 | [ADR-014](archforge/adr/ADR-014-service-name.md) | 서비스 이름 Dugout, 저장소·폴더 이름 dugout | Accepted |
 | [ADR-015](archforge/adr/ADR-015-project-structure.md) | 저장소 구조(apps/deploy/scripts/docs/archforge), Java 패키지 기능별 + 내부 계층 | Accepted |
+| [ADR-016](archforge/adr/ADR-016-migration-phase1.md) | Migration Phase 1: WAS 시작 시 Flyway 실행, SQL은 jar 안 | Accepted |
 
-그 밖의 Flyway 마이그레이션 위치·실행 방식, Observability 구성 등은 아직 정하지 않았으며 공동 설계를 통해 결정합니다.
+그 밖의 DB 계정·권한, 배포 세부 사항(버전 식별, 전달, VM 2 디렉터리, 이미지 구성), Transaction 경계, Observability 구성 등은 아직 정하지 않았으며 공동 설계를 통해 결정합니다.
 
 ## 현재 단계
 
-**Flyway 마이그레이션 위치와 실행 방식 설계**
+**DB 계정과 권한 설계**
 
-프로젝트 구조는 [ADR-015](archforge/adr/ADR-015-project-structure.md)로 정했습니다. 남은 설계 주제인 Flyway 마이그레이션을 정한 뒤 [ADR-011](archforge/adr/ADR-011-week1-scope.md)의 구현 범위 순서대로, VM 2 생성부터 구현합니다.
+그다음 [ADR-011](archforge/adr/ADR-011-week1-scope.md)의 구현 범위 순서대로 구현합니다. 남은 설계(배포 세부 사항, Transaction 경계)는 해당 구현 단계에 이르렀을 때 정합니다.
 
 ## 문서
 
 - [인프라 설계 방향](archforge/infra-direction.md): 실험 인프라의 방향, 설계·실험 진행 원칙
 - [빌드·배포 발전 방향](archforge/build-deploy-direction.md): Phase 1~4 빌드·배포 발전 방향
+- [Migration 발전 방향](archforge/migration-direction.md): Phase 1~5 DB Schema Migration 발전 방향
 - [발전 후보](archforge/evolution-candidates.md): 확정되지 않은 미래 단계 후보
 - [서비스 개요](docs/service-overview.md): Dugout의 목적, 해결하려는 문제, 성공 기준
 - [archforge.md](archforge/archforge.md): 프로젝트 목적, 공동 설계 원칙, 장애 분석 원칙, ADR 관리 원칙 등 전체 진행 규칙
