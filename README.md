@@ -47,16 +47,25 @@ flowchart LR
 
 ## 확정된 의사결정
 
-| ID      | 의사결정                    | 상태       |
-| ------- | ----------------------- | -------- |
-| ADR-001 | 로컬 Linux VM + Docker 환경 | Accepted |
-| ADR-002 | 단일 Linux VM + 컨테이너 분리   | Accepted |
+| ID      | 의사결정                               | 상태       |
+| ------- | ---------------------------------- | -------- |
+| ADR-001 | 로컬 Linux VM + Docker 환경            | Accepted |
+| ADR-002 | 단일 Linux VM + 컨테이너 분리              | Accepted |
+| [ADR-003](docs/adr/ADR-003-service-direction.md) | 서비스 방향: 내 프로젝트를 관리하는 개발 관리 도구 | Accepted |
+| [ADR-004](docs/adr/ADR-004-project-as-management-unit.md) | 관리 단위는 프로젝트, 1주차 프로젝트 카탈로그 항목 | Accepted |
+| [ADR-005](docs/adr/ADR-005-document-link-partial-success.md) | 문서 링크 저장 규칙: 일부 성공 허용 | Accepted |
+| [ADR-006](docs/adr/ADR-006-tier-responsibilities.md) | Tier별 책임: Web은 정적 리소스와 reverse proxy | Accepted |
+| [ADR-007](docs/adr/ADR-007-integrity-split-was-db.md) | 정합성 규칙 분담: WAS는 검증, DB는 최종 보장 | Accepted |
 
-그 밖의 기술 스택, Tier별 책임, 네트워크 구조, 모니터링 구성 등은 아직 정하지 않았으며 공동 설계를 통해 결정합니다.
+그 밖의 기술 스택, 네트워크 구조, 모니터링 구성 등은 아직 정하지 않았으며 공동 설계를 통해 결정합니다.
+
+## 서비스
+
+내가 개발하거나 인계받은 프로젝트들을 관리하는 개발 관리 도구입니다. 1주차에는 프로젝트 카탈로그(등록, 목록 조회, 상세 조회)를 Web / WAS / DB 3-Tier로 구성합니다. 목적은 [서비스 개요](docs/service-overview.md), 결정 사항은 위 ADR을 참고하세요.
 
 ## 현재 단계
 
-**서비스 요구사항 정의**
+**기술 스택 및 네트워크 구조 정의**
 
 ## 문서
 
